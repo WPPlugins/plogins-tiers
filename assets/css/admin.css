@@ -1,0 +1,270 @@
+/* ==========================================================================
+   Tiers – Admin settings page
+   Modern, themeable, accessible. Layered on top of core WP admin styles.
+   ========================================================================== */
+
+.tiers-settings {
+	/* Accent matches the storefront pricing table (deep teal — value you can
+	   trust, not a default blue) so admin and shopper views read as one plugin.
+	   Contrast vs wp-admin surfaces (computed, WCAG AA):
+	   accent on #fff 5.47:1 / on #f0f0f1 4.81:1; white on accent 5.47:1;
+	   ink on #fff 8.29:1 (used for the small "?" glyph). */
+	--tiers-accent: #0f766e;
+	--tiers-accent-ink: #0b5852;
+	--tiers-accent-soft: #eef6f5;
+	--tiers-border: #dcdcde;
+	--tiers-radius: 8px;
+	--tiers-muted: #646970;
+	--tiers-good: #007a1c; /* deepened from #00a32a (3.35:1 fail) to 5.53:1 on #fff */
+	--tiers-gap: clamp(0.75rem, 1.5vw, 1.25rem);
+}
+
+/* Intro card sits above the settings form. */
+.tiers-settings__intro {
+	max-width: 46rem;
+	margin-block: 0.5rem 1.25rem;
+	padding: clamp(0.85rem, 2vw, 1.25rem);
+	border: 1px solid var(--tiers-border);
+	border-inline-start: 4px solid var(--tiers-accent);
+	border-radius: var(--tiers-radius);
+	background: #fff;
+}
+
+.tiers-settings__intro h2 {
+	margin-block-start: 0;
+	font-size: 1.05rem;
+}
+
+.tiers-settings__intro p {
+	margin-block-end: 0;
+	color: var(--tiers-muted);
+}
+
+/* Accessible info affordance next to a field label. */
+.tiers-help {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	inline-size: 1.15rem;
+	block-size: 1.15rem;
+	margin-inline-start: 0.35rem;
+	padding: 0;
+	border: 1px solid var(--tiers-border);
+	border-radius: 999px;
+	background: #fff;
+	color: var(--tiers-accent-ink);
+	font-size: 0.72rem;
+	font-weight: 700;
+	line-height: 1;
+	cursor: help;
+	vertical-align: middle;
+}
+
+.tiers-help:hover,
+.tiers-help:focus-visible {
+	background: var(--tiers-accent);
+	color: #fff;
+	border-color: var(--tiers-accent);
+	outline: none;
+}
+
+.tiers-help:focus-visible {
+	box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--tiers-accent);
+}
+
+/* Popover tooltip body (native Popover API) with non-popover fallback. */
+.tiers-tip {
+	max-inline-size: 22rem;
+	margin: 0;
+	padding: 0.6rem 0.8rem;
+	border: 1px solid var(--tiers-border);
+	border-radius: var(--tiers-radius);
+	background: #1d2327;
+	color: #fff;
+	font-size: 0.82rem;
+	line-height: 1.45;
+	box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18);
+}
+
+/* When the Popover API is unsupported, [popover] elements stay block-level;
+   hide them and rely on the title-attribute fallback instead. */
+@supports not selector(:popover-open) {
+	.tiers-tip {
+		display: none;
+	}
+}
+
+/* Tier builder table. */
+#tiers-builder {
+	max-width: 46rem;
+}
+
+#tiers-table .tiers-remove-row {
+	color: #b32d2e;
+}
+
+#tiers-table .tiers-remove-row:hover {
+	color: #fff;
+	background: #b32d2e;
+	border-color: #b32d2e;
+}
+
+#tiers-table input:invalid {
+	border-color: #d63638;
+	box-shadow: 0 0 0 1px #d63638;
+}
+
+/* Friendly empty state shown when no tiers exist. */
+.tiers-empty {
+	margin-block: 0.5rem 1rem;
+	padding: clamp(0.85rem, 2vw, 1.25rem);
+	border: 1px dashed var(--tiers-border);
+	border-radius: var(--tiers-radius);
+	background: var(--tiers-accent-soft);
+	color: var(--tiers-muted);
+	text-align: center;
+}
+
+.tiers-empty[hidden] {
+	display: none;
+}
+
+/* Live preview of how a tier reads to a shopper. */
+.tiers-preview {
+	margin-block-start: 1rem;
+	padding: clamp(0.75rem, 2vw, 1rem);
+	border: 1px solid var(--tiers-border);
+	border-radius: var(--tiers-radius);
+	background: #fff;
+}
+
+.tiers-preview__title {
+	margin: 0 0 0.5rem;
+	font-size: 0.78rem;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	color: var(--tiers-muted);
+}
+
+.tiers-preview__list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--tiers-gap);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.tiers-preview__item {
+	flex: 1 1 8rem;
+	min-inline-size: 7rem;
+	padding: 0.6rem 0.75rem;
+	border: 1px solid var(--tiers-border);
+	border-radius: var(--tiers-radius);
+	text-align: center;
+}
+
+.tiers-preview__qty {
+	display: block;
+	font-size: 0.78rem;
+	color: var(--tiers-muted);
+}
+
+.tiers-preview__discount {
+	display: block;
+	font-size: 1.15rem;
+	font-weight: 700;
+	color: var(--tiers-good);
+}
+
+.tiers-preview__empty {
+	margin: 0;
+	color: var(--tiers-muted);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.tiers-help,
+	#tiers-table .tiers-remove-row {
+		transition: background-color 0.15s ease, color 0.15s ease;
+	}
+}
+
+/* ------------------------------------------------------------------
+ * PRO upsell — dismissible banner, sidebar promo, "what PRO adds"
+ * locked cards. Pure advertising (no disabled inputs), scoped to
+ * .tiers-settings, using the plugin's own deep-teal accent. The CTA
+ * buttons use the darker --tiers-accent-ink (#0b5852) so white text
+ * clears WCAG AA; the lighter --tiers-accent is decorative only.
+ * ------------------------------------------------------------------ */
+.tiers-settings {
+	--tiers-pro-muted: #646970;
+	--tiers-pro-radius: 8px;
+	--tiers-pro-radius-sm: 6px;
+	--tiers-pro-gap: 20px;
+}
+
+/* Two-column wrapper (form + promo aside); single column on narrow screens. */
+.tiers-settings .tiers-cols { display: grid; gap: var(--tiers-pro-gap); grid-template-columns: 1fr; align-items: start; }
+@media (min-width: 1100px) {
+	.tiers-settings .tiers-cols { grid-template-columns: minmax(0, 1fr) 300px; }
+}
+
+/* Top banner */
+.tiers-settings .tiers-pro-banner {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	margin: 0 0 var(--tiers-pro-gap);
+	padding: 12px 16px;
+	border: 1px solid color-mix(in srgb, var(--tiers-accent) 30%, #dcdcde);
+	border-inline-start: 4px solid var(--tiers-accent);
+	border-radius: var(--tiers-pro-radius);
+	background: color-mix(in srgb, var(--tiers-accent) 7%, #fff);
+}
+.tiers-settings .tiers-pro-banner__tag,
+.tiers-settings .tiers-pro-card__badge,
+.tiers-settings .tiers-pro-aside__eyebrow {
+	font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+}
+.tiers-settings .tiers-pro-banner__tag { flex: 0 0 auto; padding: 2px 8px; border-radius: 999px; color: #fff; background: var(--tiers-accent-ink); }
+.tiers-settings .tiers-pro-banner__text { flex: 1 1 auto; margin: 0; color: #1d2327; }
+.tiers-settings .tiers-pro-banner__sub { margin-inline-start: 4px; color: var(--tiers-pro-muted); }
+.tiers-settings .tiers-pro-banner__price { margin-inline-start: 6px; color: var(--tiers-pro-muted); font-weight: 600; white-space: nowrap; }
+.tiers-settings .tiers-pro-banner__dismiss { flex: 0 0 auto; font-size: 18px; line-height: 1; text-decoration: none; color: var(--tiers-pro-muted); padding: 4px; border-radius: 4px; }
+.tiers-settings .tiers-pro-banner__dismiss:hover { color: #1d2327; background: rgba(0, 0, 0, .05); }
+
+/* Accent CTA buttons (override WP blue with the readable dark-teal accent) */
+.tiers-settings .tiers-pro-banner__cta.button-primary,
+.tiers-settings .tiers-pro-aside__cta.button-primary {
+	background: var(--tiers-accent-ink); border-color: color-mix(in srgb, var(--tiers-accent-ink) 80%, #000); color: #fff; text-shadow: none; box-shadow: none;
+}
+.tiers-settings .tiers-pro-banner__cta.button-primary:hover,
+.tiers-settings .tiers-pro-aside__cta.button-primary:hover { background: color-mix(in srgb, var(--tiers-accent-ink) 88%, #000); }
+
+/* Sidebar promo card */
+.tiers-settings .tiers-pro-aside {
+	background: #fff; border: 1px solid var(--tiers-border); border-top: 3px solid var(--tiers-accent); border-radius: var(--tiers-pro-radius); padding: 18px 20px; position: sticky; top: 40px;
+}
+.tiers-settings .tiers-pro-aside__eyebrow { margin: 0 0 4px; color: var(--tiers-accent-ink); }
+.tiers-settings .tiers-pro-aside__heading { margin: 0 0 12px; font-size: 16px; line-height: 1.3; }
+.tiers-settings .tiers-pro-aside__list { margin: 0 0 16px; padding: 0; list-style: none; }
+.tiers-settings .tiers-pro-aside__list li { display: flex; align-items: flex-start; gap: 8px; padding: 5px 0; color: #1d2327; font-size: 13px; }
+.tiers-settings .tiers-pro-aside__lock::before,
+.tiers-settings .tiers-pro-card__lock::before { content: "\f160"; font-family: dashicons; font-size: 15px; line-height: 1.2; color: var(--tiers-accent); }
+.tiers-settings .tiers-pro-aside__cta { width: 100%; text-align: center; }
+.tiers-settings .tiers-pro-aside__price { margin: 10px 0 0; font-size: 12px; color: var(--tiers-pro-muted); text-align: center; }
+
+/* "What PRO adds" locked cards */
+.tiers-settings .tiers-pro-cards { max-width: 60rem; margin: var(--tiers-pro-gap) 0 0; }
+.tiers-settings .tiers-pro-cards__title { font-size: 15px; margin: 0 0 12px; }
+.tiers-settings .tiers-pro-cards__grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+.tiers-settings .tiers-pro-card { position: relative; padding: 16px; border: 1px solid var(--tiers-border); border-radius: var(--tiers-pro-radius-sm); background: color-mix(in srgb, var(--tiers-accent) 3%, #fff); }
+.tiers-settings .tiers-pro-card__badge { position: absolute; top: 12px; inset-inline-end: 12px; padding: 1px 7px; border-radius: 999px; color: var(--tiers-accent-ink); border: 1px solid color-mix(in srgb, var(--tiers-accent) 40%, #fff); }
+.tiers-settings .tiers-pro-card__lock { display: inline-block; margin-bottom: 6px; }
+.tiers-settings .tiers-pro-card__title { margin: 0 0 6px; font-size: 14px; line-height: 1.3; }
+.tiers-settings .tiers-pro-card__desc { margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--tiers-pro-muted); }
+
+@media (prefers-reduced-motion: no-preference) {
+	.tiers-settings .tiers-pro-banner__cta, .tiers-settings .tiers-pro-aside__cta { transition: background-color .15s ease, border-color .15s ease; }
+}
