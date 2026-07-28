@@ -1,34 +1,35 @@
-# Copyright (C) 2026 WPPoland.com
-# This file is distributed under the GPL-2.0-or-later.
+#
 msgid ""
 msgstr ""
-"Project-Id-Version: Tiers - Tiered Pricing for WooCommerce 0.2.4\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/tiers\n"
+"Project-Id-Version: Tiers - Tiered Pricing for WooCommerce 0.2.2\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/plogins-tiers\n"
 "POT-Creation-Date: 2026-07-03T13:13:15+00:00\n"
-"PO-Revision-Date: 2026-07-07 00:00+0000\n"
+"PO-Revision-Date: 2026-06-15 00:00+0000\n"
 "Last-Translator: motylanogha <szatkowski.mariusz@gmail.com>\n"
-"Language-Team: Spanish <es@li.org>\n"
-"Language: es_ES\n"
+"Language-Team: Polish <pl@li.org>\n"
+"Language: pl_PL\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Domain: tiers\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 "
+"|| n%100>14) ? 1 : 2);\n"
+"X-Domain: plogins-tiers\n"
+"X-Generator: WP-CLI 2.12.0\n"
 
 #. Plugin Name of the plugin
 #: tiers.php
 msgid "Tiers - Tiered Pricing for WooCommerce"
-msgstr "Tiers - precios por tramos para WooCommerce"
+msgstr "Tiers - ceny progowe dla WooCommerce"
 
 #. Plugin URI of the plugin
 #: tiers.php
 msgid "https://plogins.com/plogins-tiers/"
-msgstr "https://plogins.com/es/plogins-tiers/"
+msgstr "https://plogins.com/pl/plogins-tiers/"
 
 #. Description of the plugin
 #: tiers.php
 msgid "Volume and quantity-based tiered pricing for WooCommerce"
-msgstr "Precios por volumen y cantidad para WooCommerce"
+msgstr "Progowe ceny zależne od ilości i wolumenu dla WooCommerce"
 
 #. Author of the plugin
 #: tiers.php
@@ -43,46 +44,46 @@ msgstr "https://wppoland.com"
 #. translators: %d: yearly price in PLN
 #: src/Admin/ProUpsell.php:100
 msgid "od %d zł/rok"
-msgstr "desde %d PLN/año"
+msgstr "od %d zł/rok"
 
 #. translators: 1: currency symbol, 2: yearly price
 #: src/Admin/ProUpsell.php:106
 msgid "from %1$s%2$d/yr"
-msgstr "desde %1$s%2$d/año"
+msgstr "od %1$s%2$d/rok"
 
 #: src/Admin/ProUpsell.php:154
 msgid "Permission denied."
-msgstr "Permiso denegado."
+msgstr "Brak uprawnień."
 
 #. translators: %s: PRO edition name
 #: src/Admin/ProUpsell.php:193
 msgid "Do more with %s"
-msgstr "Haz más con %s"
+msgstr "Zrób więcej z %s"
 
 #: src/Admin/ProUpsell.php:206 src/Admin/ProUpsell.php:237
 msgid "Upgrade to PRO"
-msgstr "Mejorar a PRO"
+msgstr "Przejdź na PRO"
 
 #: src/Admin/ProUpsell.php:208
 msgid "Dismiss this notice"
-msgstr "Descartar este aviso"
+msgstr "Ukryj ten komunikat"
 
 #: src/Admin/ProUpsell.php:227
 msgid "Unlock every PRO feature"
-msgstr "Desbloquea todas las funciones PRO"
+msgstr "Odblokuj wszystkie funkcje PRO"
 
 #: src/Admin/ProUpsell.php:240
 msgid "one licence, every PRO feature"
-msgstr "una licencia, todas las funciones PRO"
+msgstr "jedna licencja, wszystkie funkcje PRO"
 
 #. translators: %s: PRO edition name
 #: src/Admin/ProUpsell.php:261
 msgid "What %s adds"
-msgstr "Qué añade %s"
+msgstr "Co dodaje %s"
 
 #: src/Admin/Settings.php:71
 msgid "Tiers Settings"
-msgstr "Ajustes de Tiers"
+msgstr "Ustawienia Tiers"
 
 #: src/Admin/Settings.php:72
 msgid "Tiers"
@@ -90,41 +91,40 @@ msgstr "Tiers"
 
 #: src/Admin/Settings.php:112 src/Admin/Settings.php:426
 msgid "Remove"
-msgstr "Eliminar"
+msgstr "Usuń"
 
 #: src/Admin/Settings.php:113 src/Admin/Settings.php:397
 msgid "Minimum quantity"
-msgstr "Cantidad mínima"
+msgstr "Minimalna ilość"
 
 #: src/Admin/Settings.php:114 src/Admin/Settings.php:410
 msgid "Discount percent"
-msgstr "Porcentaje de descuento"
+msgstr "Procent rabatu"
 
 #: src/Admin/Settings.php:115
 msgid "Label"
-msgstr "Etiqueta"
+msgstr "Etykieta"
 
 #: src/Admin/Settings.php:116
 msgid "Add a tier above to preview how it reads to shoppers."
-msgstr ""
-"Añade un tramo arriba para previsualizar cómo lo verán los compradores."
+msgstr "Dodaj próg powyżej, aby zobaczyć podgląd tego, jak widzą go klienci."
 
 #. translators: %d: minimum quantity (kept as a literal token for JS substitution).
 #: src/Admin/Settings.php:118
 msgid "Buy %d+"
-msgstr "Compra %d+"
+msgstr "Kup %d+"
 
 #: src/Admin/Settings.php:137
 msgid "More information"
-msgstr "Más información"
+msgstr "Więcej informacji"
 
 #: src/Admin/Settings.php:161
 msgid "Global Volume Pricing Tiers"
-msgstr "Tramos globales de precios por volumen"
+msgstr "Globalne progi cen ilościowych"
 
 #: src/Admin/Settings.php:164
 msgid "Reward bigger orders, automatically"
-msgstr "Premia pedidos más grandes automáticamente"
+msgstr "Nagradzaj większe zamówienia, automatycznie"
 
 #: src/Admin/Settings.php:165
 msgid ""
@@ -133,58 +133,59 @@ msgid ""
 "automatically, no coupon codes needed. Tiers apply to every product; per-"
 "product overrides are available in Tiers PRO."
 msgstr ""
-"Define umbrales de cantidad y el descuento que desbloquea cada uno. Cuando "
-"un comprador añade suficiente cantidad de un producto al carrito, se aplica "
-"automáticamente el descuento correspondiente, sin cupones. Tiers se aplica a "
-"todos los productos; las reglas por producto están disponibles en Tiers PRO."
+"Ustal progi ilościowe i rabat, jaki odblokowuje każdy z nich. Gdy klient "
+"doda do koszyka wystarczającą ilość produktu, pasujący rabat zostanie "
+"zastosowany automatycznie, bez kodów rabatowych. Progi obowiązują dla "
+"każdego produktu; nadpisania dla pojedynczych produktów są dostępne w Tiers "
+"PRO."
 
 #: src/Admin/Settings.php:176
 msgid "Show pricing table"
-msgstr "Mostrar tabla de precios"
+msgstr "Pokaż tabelę cen"
 
 #: src/Admin/Settings.php:184
 msgid "Table placement"
-msgstr "Ubicación de la tabla"
+msgstr "Umiejscowienie tabeli"
 
 #: src/Admin/Settings.php:193
 msgid "Table heading"
-msgstr "Encabezado de la tabla"
+msgstr "Nagłówek tabeli"
 
 #: src/Admin/Settings.php:202
 msgid "Savings column"
-msgstr "Columna de ahorro"
+msgstr "Kolumna oszczędności"
 
 #: src/Admin/Settings.php:210
 msgid "Cart savings note"
-msgstr "Nota de ahorro en el carrito"
+msgstr "Informacja o oszczędnościach w koszyku"
 
 #: src/Admin/Settings.php:218
 msgid "Pricing tiers"
-msgstr "Tramos de precio"
+msgstr "Progi cenowe"
 
 #: src/Admin/Settings.php:232
 msgid "Product summary (below price)"
-msgstr "Resumen del producto (debajo del precio)"
+msgstr "Podsumowanie produktu (pod ceną)"
 
 #: src/Admin/Settings.php:233
 msgid "Before the add-to-cart form"
-msgstr "Antes del formulario de añadir al carrito"
+msgstr "Przed formularzem dodawania do koszyka"
 
 #: src/Admin/Settings.php:234
 msgid "After the add-to-cart form"
-msgstr "Después del formulario de añadir al carrito"
+msgstr "Po formularzu dodawania do koszyka"
 
 #: src/Admin/Settings.php:235
 msgid "Product meta area"
-msgstr "Área de metadatos del producto"
+msgstr "Obszar metadanych produktu"
 
 #: src/Admin/Settings.php:236
 msgid "Only where I place it (shortcode / block)"
-msgstr "Solo donde la coloque (shortcode / bloque)"
+msgstr "Tylko tam, gdzie sam umieszczę (shortcode / blok)"
 
 #: src/Admin/Settings.php:255
 msgid "Display a volume pricing table on single product pages."
-msgstr "Muestra una tabla de precios por volumen en las páginas de producto."
+msgstr "Wyświetlaj tabelę cen ilościowych na stronach pojedynczych produktów."
 
 #: src/Admin/Settings.php:260
 msgid ""
@@ -192,9 +193,9 @@ msgid ""
 "a proven nudge to buy more. The discount still applies in the cart even with "
 "this turned off."
 msgstr ""
-"Muestra a los compradores los tramos de cantidad y el precio que desbloquean "
-"en cada nivel, un incentivo probado para comprar más. El descuento seguirá "
-"aplicándose en el carrito aunque esto esté desactivado."
+"Pokazuje klientom progi ilościowe i cenę odblokowywaną na każdym poziomie, "
+"sprawdzona zachęta do większych zakupów. Rabat działa w koszyku nawet przy "
+"tej opcji wyłączonej."
 
 #: src/Admin/Settings.php:281
 msgid ""
@@ -202,9 +203,9 @@ msgid ""
 "where I place it\" to position it yourself with the [tiers_table] shortcode "
 "or the Volume pricing table block."
 msgstr ""
-"Controla dónde se inserta automáticamente la tabla en la página de producto. "
-"Elige «Solo donde la coloque» para posicionarla con el shortcode "
-"[tiers_table] o con el bloque de tabla de precios por volumen."
+"Określa, gdzie tabela jest automatycznie wstawiana na stronie produktu. "
+"Wybierz „Tylko tam, gdzie sam umieszczę”, aby umieścić ją samodzielnie za "
+"pomocą shortcode'a [tiers_table] lub bloku Tabela cen ilościowych."
 
 #: src/Admin/Settings.php:285
 msgid ""
@@ -212,93 +213,91 @@ msgid ""
 "to place it manually with the [tiers_table] shortcode or the \"Volume "
 "pricing table\" block."
 msgstr ""
-"Dónde aparece la tabla de precios en la página de producto. Elige la última "
-"opción para colocarla manualmente con el shortcode [tiers_table] o con el "
-"bloque «Tabla de precios por volumen»."
+"Gdzie tabela cen pojawia się na stronie produktu. Wybierz ostatnią opcję, "
+"aby umieścić ją ręcznie za pomocą shortcode'a [tiers_table] lub bloku "
+"„Tabela cen ilościowych”."
 
 #: src/Admin/Settings.php:303
 msgid "e.g. Buy more, save more"
-msgstr "p. ej. Compra más, ahorra más"
+msgstr "np. Kup więcej, oszczędź więcej"
 
 #: src/Admin/Settings.php:308
 msgid ""
 "A short title rendered directly above the table, e.g. \"Buy more, save "
 "more\". Leave it blank to show just the table."
 msgstr ""
-"Un título breve justo encima de la tabla, por ejemplo «Compra más, ahorra "
-"más». Déjalo vacío para mostrar solo la tabla."
+"Krótki tytuł wyświetlany bezpośrednio nad tabelą, np. „Kup więcej, oszczędź "
+"więcej”. Pozostaw puste, aby pokazać samą tabelę."
 
 #: src/Admin/Settings.php:312
 msgid "Optional heading shown above the pricing table. Leave blank to hide it."
 msgstr ""
-"Encabezado opcional mostrado encima de la tabla de precios. Déjalo vacío "
-"para ocultarlo."
+"Opcjonalny nagłówek wyświetlany nad tabelą cen. Pozostaw puste, aby go ukryć."
 
 #: src/Admin/Settings.php:332
 msgid "Add a \"You save\" column to the pricing table."
-msgstr "Añade una columna «Ahorras» a la tabla de precios."
+msgstr "Dodaj kolumnę „Oszczędzasz” do tabeli cen."
 
 #: src/Admin/Settings.php:337
 msgid ""
 "Adds a column showing the cash saved per unit at each tier. Concrete savings "
 "figures convert better than a percentage alone."
 msgstr ""
-"Añade una columna que muestra el ahorro por unidad en cada tramo. Las cifras "
-"concretas de ahorro convierten mejor que un porcentaje solo."
+"Dodaje kolumnę pokazującą kwotę zaoszczędzoną na sztuce na każdym progu. "
+"Konkretne kwoty oszczędności konwertują lepiej niż sam procent."
 
 #: src/Admin/Settings.php:356
 msgid "Show a per-line \"You save\" note under each discounted cart item."
-msgstr ""
-"Muestra una nota «Ahorras» bajo cada línea con descuento en el carrito."
+msgstr "Pokaż informację „Oszczędzasz” pod każdą rabatowaną pozycją w koszyku."
 
 #: src/Admin/Settings.php:361
 msgid ""
 "Reassures shoppers in the cart by printing the exact amount saved under each "
 "qualifying line item. Reinforces the discount right before checkout."
 msgstr ""
-"Refuerza la confianza del comprador en el carrito mostrando el importe "
-"exacto ahorrado bajo cada artículo que cumple los requisitos. Refuerza el "
-"descuento justo antes del pago."
+"Upewnia klientów w koszyku, pokazując dokładną zaoszczędzoną kwotę pod każdą "
+"kwalifikującą się pozycją. Wzmacnia odczucie rabatu tuż przed finalizacją "
+"zamówienia."
 
 #: src/Admin/Settings.php:374
 msgid ""
 "No tiers yet. Add your first quantity break below, for example, 10% off when "
 "a shopper buys 5 or more."
 msgstr ""
-"Aún no hay tramos. Añade abajo tu primer corte de cantidad, por ejemplo, 10 "
-"% de descuento cuando el comprador compra 5 o más."
+"Brak progów. Dodaj poniżej swój pierwszy próg ilościowy, na przykład 10% "
+"rabatu, gdy klient kupi 5 sztuk lub więcej."
 
 #: src/Admin/Settings.php:379
 msgid "Min. quantity"
-msgstr "Cantidad mín."
+msgstr "Min. ilość"
 
 #: src/Admin/Settings.php:380
 msgid "Discount %"
-msgstr "Descuento %"
+msgstr "Rabat %"
 
 #: src/Admin/Settings.php:381
 msgid "Label (optional)"
-msgstr "Etiqueta (opcional)"
+msgstr "Etykieta (opcjonalnie)"
 
 #: src/Admin/Settings.php:420
 msgid "Tier label (optional)"
-msgstr "Etiqueta del tramo (opcional)"
+msgstr "Etykieta progu (opcjonalnie)"
 
 #: src/Admin/Settings.php:435
 msgid "+ Add tier"
-msgstr "+ Añadir tramo"
+msgstr "+ Dodaj próg"
 
 #: src/Admin/Settings.php:440
 msgid "Live preview"
-msgstr "Vista previa en directo"
+msgstr "Podgląd na żywo"
 
 #: src/Admin/Settings.php:447
 msgid ""
 "The highest matching tier wins. E.g., buying 12 units gets the \"10+\" "
 "discount, not the \"5+\" discount."
 msgstr ""
-"Gana el tramo más alto que coincida. Por ejemplo, al comprar 12 unidades se "
-"obtiene el descuento «10+», no el «5+»."
+"Wygrywa najwyższy pasujący próg. Np. zakup 12 sztuk daje rabat „10+”, a nie "
+"rabat „5+”."
 
 #: src/Admin/Settings.php:452
 msgid ""
@@ -306,49 +305,49 @@ msgid ""
 "% is taken off the regular price. Label is optional copy a shopper sees "
 "(e.g. \"Bulk deal\"). Tiers are sorted automatically by quantity."
 msgstr ""
-"La cantidad mínima es la menor cantidad en el carrito que desbloquea el "
-"tramo. El descuento % se resta del precio normal. La etiqueta es un texto "
-"opcional que ve el comprador (p. ej. «Oferta por volumen»). Los tramos se "
-"ordenan automáticamente por cantidad."
+"Minimalna ilość to najmniejsza liczba w koszyku odblokowująca próg. Rabat % "
+"jest odejmowany od ceny regularnej. Etykieta to opcjonalny tekst widoczny "
+"dla klienta (np. „Oferta hurtowa”). Progi są sortowane automatycznie według "
+"ilości."
 
 #. translators: %s: formatted saved amount
 #: src/Service/TiersService.php:335
 msgid "You save %s"
-msgstr "Ahorras %s"
+msgstr "Oszczędzasz %s"
 
 #: templates/single-product/pricing-table.php:27
 msgid "No volume discounts are available for this product yet."
-msgstr "Todavía no hay descuentos por volumen para este producto."
+msgstr "Dla tego produktu nie ma jeszcze dostępnych rabatów ilościowych."
 
 #: templates/single-product/pricing-table.php:45
 msgid "Volume pricing"
-msgstr "Precios por volumen"
+msgstr "Ceny ilościowe"
 
 #: templates/single-product/pricing-table.php:51
 msgid "Volume pricing tiers"
-msgstr "Tramos de precios por volumen"
+msgstr "Progi cen ilościowych"
 
 #: templates/single-product/pricing-table.php:55
 msgid "Quantity"
-msgstr "Cantidad"
+msgstr "Ilość"
 
 #: templates/single-product/pricing-table.php:56
 msgid "Discount"
-msgstr "Descuento"
+msgstr "Rabat"
 
 #: templates/single-product/pricing-table.php:57
 msgid "Price"
-msgstr "Precio"
+msgstr "Cena"
 
 #: templates/single-product/pricing-table.php:59
 msgid "You save"
-msgstr "Ahorras"
+msgstr "Oszczędzasz"
 
 #. translators: 1: min quantity, 2: max quantity
 #: templates/single-product/pricing-table.php:84
 msgctxt "quantity range"
-msgid "%1$d – %2$d"
-msgstr "%1$d – %2$d"
+msgid "%1$d, %2$d"
+msgstr "%1$d-%2$d"
 
 #. translators: %d: minimum quantity
 #: templates/single-product/pricing-table.php:91
@@ -358,34 +357,33 @@ msgstr "%d+"
 
 #: templates/single-product/pricing-table.php:98
 msgid "Best value"
-msgstr "Mejor valor"
+msgstr "Najlepsza wartość"
 
 #. translators: %s: discount percentage
 #: templates/single-product/pricing-table.php:108
 msgid "%s%% off"
-msgstr "%s %% dto."
+msgstr "-%s%%"
 
 #: tiers.php:55
 msgid "Tiers requires WooCommerce to be active."
-msgstr "Tiers requiere que WooCommerce esté activo."
+msgstr "Tiers wymaga aktywnego WooCommerce."
 
 #: blocks/tiers-table/index.js:25
 msgid "Product ID (0 = current product)"
-msgstr "ID del producto (0 = producto actual)"
+msgstr "ID produktu (0 = bieżący produkt)"
 
 #: blocks/tiers-table/index.js:37
 msgid "Volume pricing table"
-msgstr "Tabla de precios por volumen"
+msgstr "Tabela cen ilościowych"
 
 #: blocks/tiers-table/index.js:38
 msgid "The tier table renders on the front end for the selected product."
-msgstr ""
-"La tabla de niveles se muestra en la parte frontal del producto seleccionado."
+msgstr "Tabela progów renderuje się na froncie dla wybranego produktu."
 
 #: blocks/tiers-table/block.json
 msgctxt "block title"
 msgid "Volume pricing table"
-msgstr "Tabla de precios por volumen"
+msgstr "Tabela cen ilościowych"
 
 #: blocks/tiers-table/block.json
 msgctxt "block description"
@@ -393,8 +391,8 @@ msgid ""
 "Server-rendered volume pricing table for the current or a chosen WooCommerce "
 "product."
 msgstr ""
-"Tabla de precios por volumen renderizada por el servidor para el producto "
-"WooCommerce actual o uno elegido."
+"Renderowana po stronie serwera tabela cen ilościowych dla bieżącego lub "
+"wybranego produktu WooCommerce."
 
 #: blocks/tiers-table/block.json
 msgctxt "block keyword"
@@ -404,51 +402,19 @@ msgstr "woocommerce"
 #: blocks/tiers-table/block.json
 msgctxt "block keyword"
 msgid "pricing"
-msgstr "precios"
+msgstr "ceny"
 
 #: blocks/tiers-table/block.json
 msgctxt "block keyword"
 msgid "tiers"
-msgstr "tramos"
+msgstr "progi"
 
 #: blocks/tiers-table/block.json
 msgctxt "block keyword"
 msgid "volume"
-msgstr "volumen"
+msgstr "wolumen"
 
 #: blocks/tiers-table/block.json
 msgctxt "block keyword"
 msgid "quantity"
-msgstr "cantidad"
-
-#~ msgctxt "quantity range"
-#~ msgid "You save"
-#~ msgstr "Ahorras"
-
-#~ msgctxt "quantity, no upper limit"
-#~ msgid "%1$d – %2$d"
-#~ msgstr "%1$d - %2$d"
-
-#~ msgid "%d+"
-#~ msgstr "%d+"
-
-#~ msgctxt "block title"
-#~ msgid "The tier table renders on the front end for the selected product."
-#~ msgstr ""
-#~ "La tabla de niveles se muestra en la parte pública del sitio para el "
-#~ "producto seleccionado."
-
-#~ msgctxt "block description"
-#~ msgid "Volume pricing table"
-#~ msgstr "Tabla de precios por volumen"
-
-#~ msgctxt "block keyword"
-#~ msgid ""
-#~ "Server-rendered volume pricing table for the current or a chosen "
-#~ "WooCommerce product."
-#~ msgstr ""
-#~ "Tabla de precios por volumen renderizada en servidor para el producto "
-#~ "actual o para un producto de WooCommerce elegido."
-
-#~ msgid "quantity"
-#~ msgstr "cantidad"
+msgstr "ilość"

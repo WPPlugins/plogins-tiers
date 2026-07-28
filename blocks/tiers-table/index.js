@@ -1,9 +1,9 @@
 /**
- * Tiers – "Volume pricing table" block (editor).
+ * Tiers, "Volume pricing table" block (editor).
  *
  * A dynamic, server-rendered block. The editor shows a lightweight placeholder
  * with an optional product id; the front-end output is rendered in PHP. No build
- * step, no JSX — uses wp.element.createElement directly.
+ * step, no JSX, uses wp.element.createElement directly.
  */
 (function (blocks, element, blockEditor, components, i18n) {
 	'use strict';
@@ -22,7 +22,7 @@
 
 			var control = el(components.TextControl, {
 				type: 'number',
-				label: __('Product ID (0 = current product)', 'tiers'),
+				label: __('Product ID (0 = current product)', 'plogins-tiers'),
 				value: productId,
 				min: 0,
 				onChange: function (value) {
@@ -34,10 +34,10 @@
 				components.Placeholder,
 				{
 					icon: 'editor-table',
-					label: __('Volume pricing table', 'tiers'),
+					label: __('Volume pricing table', 'plogins-tiers'),
 					instructions: __(
 						'The tier table renders on the front end for the selected product.',
-						'tiers'
+						'plogins-tiers'
 					),
 				},
 				control
