@@ -57,9 +57,24 @@ final class Settings implements HasHooks {
 	 */
 	public function registerHooks(): void {
 		add_action( 'admin_menu', array( $this, 'add_menu_page' ) );
+		add_filter( 'plugin_action_links_' . plugin_basename( \Tiers\PLUGIN_FILE ), array( $this, 'action_links' ) );
 		add_action( 'admin_init', array( $this, 'register_settings' ) );
+		// options.php checks manage_options unless the group says otherwise; the screen is for shop managers.
+		add_filter( 'option_page_capability_' . self::PAGE, static fn (): string => 'manage_woocommerce' );
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_admin_assets' ) );
 		$this->proUpsell()->registerHooks();
+	}
+
+	/**
+	 * Put a shortcut to the settings screen before Deactivate on the Plugins screen.
+	 *
+	 * @param array<int|string, string> $links Action links.
+	 * @return array<int|string, string>
+	 */
+	public function action_links( array $links ): array {
+		array_unshift( $links, sprintf( '<a href="%s">%s</a>', esc_url( admin_url( 'admin.php?page=' . self::PAGE ) ), esc_html__( 'Tiers Settings', 'plogins-tiers' ) ) );
+
+		return $links;
 	}
 
 	/**
@@ -228,6 +243,35 @@ final class Settings implements HasHooks {
 			self::PAGE,
 			self::SECTION,
 		);
+
+		add_settings_section(
+			'tiers_ecosystem',
+			__( 'Ecosystem integrations', 'plogins-tiers' ),
+			'__return_false',
+			self::PAGE,
+		);
+
+		add_settings_field(
+			'integration_bundle',
+			__( 'Bundaro (Product Bundles)', 'plogins-tiers' ),
+			static function (): void {
+				if ( class_exists( '\\Bundle\\Plugin' ) ) {
+					echo '<p class="description" style="color:#007017;font-weight:600;">' . esc_html__(
+						'Bundaro is active. Pair quantity discounts with frequently-bought-together bundle discounts to raise average order value.',
+						'plogins-tiers',
+					) . '</p>';
+				} else {
+					$name = 'Bundaro - Product Bundles for WooCommerce';
+					echo '<p class="description">' . sprintf(
+						/* translators: %s: partner plugin name, linked to its search on the Add Plugins screen. */
+						esc_html__( 'Install %s to bundle complementary products together with special kit discounts.', 'plogins-tiers' ),
+						'<a href="' . esc_url( admin_url( 'plugin-install.php?s=' . rawurlencode( $name ) . '&tab=search&type=term' ) ) . '">' . esc_html( $name ) . '</a>'
+					) . '</p>';
+				}
+			},
+			self::PAGE,
+			'tiers_ecosystem',
+		);
 	}
 
 	/**
@@ -366,7 +410,7 @@ final class Settings implements HasHooks {
 		<?php
 		$this->help_icon(
 			'tiers-tip-loop-hint',
-			__( 'Adds a "From X in bulk" line under each price in product grids, where X is the price at the deepest tier. Product pages, the cart and the mini-cart are not changed.', 'plogins-tiers' ),
+			__( 'Adds a "From X in bulk" line under each price in product grids and in Tujo quick-order forms, where X is the price at the deepest tier. Product pages, the cart and the mini-cart are not changed.', 'plogins-tiers' ),
 		);
 	}
 

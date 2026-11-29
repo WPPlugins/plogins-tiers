@@ -2,9 +2,9 @@
 Contributors: motylanogha
 Tags: woocommerce, volume pricing, quantity discount, bulk pricing, tiered pricing
 Requires at least: 6.5
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.1.3
+Stable tag: 1.1.14
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -18,7 +18,7 @@ The discount is calculated in PHP on `woocommerce_before_calculate_totals`, so t
 
 When a quantity matches more than one tier, the deepest qualifying tier applies, 12 units takes the "10+" price, not the "5+" price. Variations of one product count together, so 3 red and 3 blue shirts reach a "5+" tier. Tiers never raises a price either, so a product that's already on sale keeps its lower price.
 
-Tiers declares compatibility with WooCommerce HPOS and the Cart/Checkout Blocks. It stores everything in a single `wp_options` row and creates no custom tables, so deleting the plugin leaves the database as it was.
+Tiers declares compatibility with WooCommerce HPOS and the Cart/Checkout Blocks. It stores everything in a single `wp_options` row and creates no custom tables, so deleting the plugin removes that row and leaves no tables behind.
 
 **What you get**
 
@@ -34,7 +34,11 @@ Tiers declares compatibility with WooCommerce HPOS and the Cart/Checkout Blocks.
 * Fully translatable: ships the `plogins-tiers.pot` template (text domain `plogins-tiers`), with Polish, German and Spanish delivered by the WordPress.org language pack
 * A `tiers_product_tiers` filter that lets Tiers PRO swap in per-product or role-based tiers
 
-**Documentation:** [plogins.com/tiers/docs/](https://plogins.com/tiers/docs/)
+**Documentation:** [plogins.com/plogins-tiers/docs/](https://plogins.com/plogins-tiers/docs/)
+
+= Works with other Plogins plugins =
+
+* [Tujo - Quick Order for WooCommerce](https://plogins.com/tujo/) - the "Shop price hint" setting also shows "From X in bulk" under each price in the Tujo quick-order table.
 
 = You may also like these plugins =
 
@@ -50,7 +54,17 @@ Reporting a security issue: email hello@wppoland.com, and under our [coordinated
 
 == Tiers Pro ==
 
-Tiers Pro is a separate paid plugin that works on top of Tiers. It adds:
+Tiers Pro is a separate paid plugin that extends Tiers.
+
+Included in Tiers:
+
+* Quantity/volume pricing
+* Tier editor
+* Server-rendered price table
+* Best tier wins
+* Table on or off
+
+Tiers Pro adds:
 
 * Role and group pricing
 * Per-product overrides
@@ -76,8 +90,8 @@ The free edition is not a trial and its features stay available without a time l
 
 = Documentation and links =
 
-* **Documentation** - [plogins.com/tiers/docs/](https://plogins.com/tiers/docs/)
-* **Plugin page** - [plogins.com/tiers/](https://plogins.com/tiers/)
+* **Documentation** - [plogins.com/plogins-tiers/docs/](https://plogins.com/plogins-tiers/docs/)
+* **Plugin page** - [plogins.com/plogins-tiers/](https://plogins.com/plogins-tiers/)
 * **Source code** - [github.com/wppoland/plogins-tiers](https://github.com/wppoland/plogins-tiers)
 * **Bug reports and feature requests** - [github.com/wppoland/plogins-tiers/issues](https://github.com/wppoland/plogins-tiers/issues)
 * **Tiers Pro** - [plogins.com/plogins-tiers-pro/](https://plogins.com/plogins-tiers-pro/)
@@ -102,11 +116,15 @@ Yes. Tiers modifies the cart line-item price before WooCommerce calculates total
 Discounts stop being applied and the pricing table no longer appears. Your settings are retained in the database.
 
 = What happens when I delete the plugin? =
-The uninstall routine removes the `tiers_settings` option. No custom tables are created, so your database is left clean.
+The uninstall routine removes the `tiers_settings` option, except while an add-on that stores its own data in that option is installed. No custom tables are created.
 
 = Does it work with taxes? =
 Yes. Tiers modifies prices before WooCommerce's tax calculation, so WooCommerce's own tax logic applies to the discounted price.
 
+
+= Does it work with Tujo? =
+
+Yes. With Tujo active, the "Shop price hint" setting also adds the "From X in bulk" line under each price in the Tujo quick-order table. There is no extra setting, and the line never shows where the price is hidden.
 
 = Does this plugin work on WordPress Multisite? =
 
@@ -130,6 +148,40 @@ Tiers is developed in the open. The PHP, JS, and CSS you install are the same fi
 Plogins Tiers is fully translatable and ships the `plogins-tiers.pot` template. Translations are delivered by WordPress.org language packs from translate.wordpress.org, which is where Polish, German and Spanish are being contributed; the package itself carries no compiled translation files.
 
 == Changelog ==
+
+= 1.1.14 =
+* Removed an unused field from the PRO notice config that still carried old release wording.
+
+= 1.1.13 =
+* PRO notice on the settings screen: plainer wording and plain quotes in the feature cards.
+
+= 1.1.12 =
+* Plugins list shows a shortcut to the settings screen.
+
+= 1.1.11 =
+* Uninstall no longer loads a WordPress core file itself; WordPress has already loaded it when it runs the uninstall.
+
+= 1.1.10 =
+* Changed: dark styling follows the theme's color scheme instead of the visitor's operating system, so widgets stay light on light themes; older browsers keep the previous behaviour.
+
+= 1.1.9 =
+* Changed: a tier quantity or discount field in the settings table turns red only after you finish editing it, not while you are still typing.
+
+= 1.1.8 =
+* Fixed: a shop manager could open the Tiers settings screen but every save failed with "Sorry, you are not allowed to manage options for this site." Saving now needs the same WooCommerce permission as opening the screen.
+
+= 1.1.7 =
+* Fixed: deleting the plugin on a multisite network now removes its settings from every site, not only the main one, and keeps the tier settings while an add-on that stores its own settings there is still installed; whichever is deleted last removes them.
+
+= 1.1.6 =
+* Added: with Tujo active, its quick-order table shows the "From X in bulk" volume price under each product price (the Shop price hint setting controls it). The hint is never added where the price is hidden or replaced by a notice.
+
+= 1.1.5 =
+* Changed: links point at the current plogins.com address.
+
+= 1.1.4 =
+* The Upgrade to PRO links open the pricing page in the admin's language where plogins.com has one, and tell plogins.com which plugin the visit came from (utm_source, utm_medium and utm_campaign in the link). Nothing is sent from your site.
+* Readme: the PRO section lists what the free plugin includes and what the paid edition adds as two lists, which WordPress.org can display (it does not display tables).
 
 = 1.1.3 =
 * Readme only: a PRO section with links to the paid edition.

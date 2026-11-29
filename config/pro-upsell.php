@@ -12,13 +12,11 @@ defined( 'ABSPATH' ) || exit;
 return [
 	'name'       => 'Tiers Pro',
 	'url'        => 'https://plogins.com/plogins-tiers-pro/pricing/',
+	'campaign'   => 'plogins-tiers',
+	'locales'    => ['pl', 'de', 'es'],
 	'sellable'   => true,
 	'price_from' => 29,
 	'currency'   => 'EUR',
-	'lead'       => [
-		'en' => 'Role pricing, per-product overrides, category rules, B2B wholesale and scheduled pricing ship in the current PRO release.',
-		'pl' => 'Ceny per rola, nadpisania per produkt, reguły kategorii, hurt B2B i harmonogramy są dostępne w bieżącym wydaniu PRO.',
-	],
 	'features'   => [
 		[
 			'en' => [
@@ -26,8 +24,8 @@ return [
 				'desc'  => 'Limit discount tiers to selected WordPress roles (e.g. wholesale, customer) or guests, in global Tiers settings.',
 			],
 			'pl' => [
-				'title' => 'Ceny per rola i grupa',
-				'desc'  => 'Ogranicz progi rabatowe do wybranych ról WordPress (np. wholesale, customer) lub gości, w ustawieniach globalnych Tiers.',
+				'title' => 'Ceny według roli i grupy',
+				'desc'  => 'Ogranicz progi rabatowe do wybranych ról WordPress (np. hurtownik, klient) lub gości, w ustawieniach globalnych Tiers.',
 			],
 		],
 		[
@@ -36,8 +34,8 @@ return [
 				'desc'  => 'Product-specific tier tables instead of global rules, a Tiers tab on the product editor.',
 			],
 			'pl' => [
-				'title' => 'Nadpisania per produkt',
-				'desc'  => 'Własna tabela progów na karcie produktu zamiast reguł globalnych, osobna zakładka Tiers w edytorze produktu.',
+				'title' => 'Progi dla produktu',
+				'desc'  => 'Własna tabela progów na karcie produktu zamiast reguł globalnych, osobna zakładka "Tiers" w edytorze produktu.',
 			],
 		],
 		[
@@ -67,7 +65,7 @@ return [
 			],
 			'pl' => [
 				'title' => 'Harmonogramy cen',
-				'desc'  => 'Kampanie czasowe z oknem start/koniec, zakresem (wszystkie produkty, kategorie lub ID) i opcjonalnymi rolami.',
+				'desc'  => 'Kampanie czasowe z datą rozpoczęcia i zakończenia, zakresem (wszystkie produkty, kategorie lub ID produktów) i opcjonalnymi rolami.',
 			],
 		],
 	],
